@@ -6,6 +6,7 @@ import os
 import warnings
 import sys
 
+#importing the necessary libraries
 import pandas as pd
 import numpy as np
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
@@ -15,16 +16,15 @@ from sklearn.linear_model import ElasticNet
 import mlflow
 import mlflow.sklearn
 
-
+#define a function to evaluate the metrics
 def eval_metrics(actual, pred):
-    rmse = np.sqrt(mean_squared_error(actual, pred))
-    mae = mean_absolute_error(actual, pred)
-    r2 = r2_score(actual, pred)
+    rmse = np.sqrt(mean_squared_error(actual, pred)) #root mean squared error
+    mae = mean_absolute_error(actual, pred) #mean absolute error
+    r2 = r2_score(actual, pred) #R-squared score
     return rmse, mae, r2
 
-
-
 if __name__ == "__main__":
+    #ignore warnings for clean output
     warnings.filterwarnings("ignore")
     np.random.seed(40)
 
@@ -47,7 +47,7 @@ if __name__ == "__main__":
     with mlflow.start_run():
         lr = ElasticNet(alpha=alpha, l1_ratio=l1_ratio, random_state=42)
         lr.fit(train_x, train_y)
-
+        # Predicting the quality of wine using the trained model
         predicted_qualities = lr.predict(test_x)
 
         (rmse, mae, r2) = eval_metrics(test_y, predicted_qualities)
@@ -56,11 +56,11 @@ if __name__ == "__main__":
         print("  RMSE: %s" % rmse)
         print("  MAE: %s" % mae)
         print("  R2: %s" % r2)
-
+        # Log parameters and metrics to MLflow
         mlflow.log_param("alpha", alpha)
         mlflow.log_param("l1_ratio", l1_ratio)
         mlflow.log_metric("rmse", rmse)
         mlflow.log_metric("r2", r2)
         mlflow.log_metric("mae", mae)
-
+        # save the trained model in MLflow
         mlflow.sklearn.log_model(lr, "model")

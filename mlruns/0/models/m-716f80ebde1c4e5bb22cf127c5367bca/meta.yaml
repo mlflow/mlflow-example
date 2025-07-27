@@ -1,0 +1,10 @@
+artifact_location: file:///C:/Users/hp/mlflow-example/mlruns/0/models/m-716f80ebde1c4e5bb22cf127c5367bca/artifacts
+creation_timestamp: 1753625111456
+experiment_id: '0'
+last_updated_timestamp: 1753625116628
+model_id: m-716f80ebde1c4e5bb22cf127c5367bca
+model_type: null
+name: model
+source_run_id: 79442e6bb3ff42c5a7ca58e4858e5f62
+status: 2
+status_message: null
